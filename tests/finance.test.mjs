@@ -529,7 +529,7 @@ test("كل نقاط البيع تظهر، وإجماليات السندات لا
 test("مطابقة: التقارير واللوحة مع حساب يدوي، وبعد النسخ والاستعادة", async () => {
   const id = await reseller("credit", 100); // -100
   const d1 = await deliver(id, 10, "2031-01-05"); // +900
-  const d2 = await deliver(id, 2, "2031-01-06", card2.id); // +900
+  await deliver(id, 2, "2031-01-06", card2.id); // +900
   const p1 = await pay(id, 500, "2031-01-07"); // -500
   const p2 = await pay(id, 200, "2031-01-08"); // -200
   await giveBack(id, d1, 2, "2031-01-09"); // -180

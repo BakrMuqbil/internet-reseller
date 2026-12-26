@@ -188,7 +188,6 @@ test("فشل القراءة بعد COMMIT يُرفع كـ PostCommitError في �
         items: [{ delivery_item_id: delivery.items[0].id, quantity: 1 }],
       }),
   };
-  const lastId = (table) => data()[table].at(-1).id;
   const wrong = [];
   for (const [name, operation] of Object.entries(operations)) {
     // فحص وجود السجل يسبق المعاملة، فلا يتأثر بالمحاكاة.

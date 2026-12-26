@@ -97,7 +97,14 @@ export default function DeliveriesPage() {
   }, [historySearch]);
 
   useEffect(() => {
-    void loadData();
+    let active = true;
+    const timer = window.setTimeout(() => {
+      if (active) void loadData();
+    }, 0);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
   }, [loadData]);
 
   const loadMoreDeliveries = async () => {

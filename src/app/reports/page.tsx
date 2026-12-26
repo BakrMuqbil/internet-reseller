@@ -23,13 +23,6 @@ import type {
 import { resellerService } from "@/lib/services/reseller.service";
 import type { Reseller } from "@/lib/repositories/reseller.types";
 
-const COLORS = {
-  navy: "#17243B",
-  blue: "#2864D8",
-  muted: "#718096",
-  border: "#E5EAF2",
-  background: "#F3F6FB",
-};
 
 export default function ReportsPage() {
   const [fromDate, setFromDate] = useState("");
@@ -96,7 +89,14 @@ export default function ReportsPage() {
   }, [fromDate, toDate, resellerId]);
 
   useEffect(() => {
-    void loadReports();
+    let active = true;
+    const timer = window.setTimeout(() => {
+      if (active) void loadReports();
+    }, 0);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
   }, [loadReports]);
 
   const resetFilters = () => {

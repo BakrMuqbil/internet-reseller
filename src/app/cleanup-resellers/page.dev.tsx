@@ -37,7 +37,14 @@ export default function CleanupResellersPage() {
   }
 
   useEffect(() => {
-    void load();
+    let active = true;
+    const timer = window.setTimeout(() => {
+      if (active) void load();
+    }, 0);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
   }, []);
 
   async function cleanup() {

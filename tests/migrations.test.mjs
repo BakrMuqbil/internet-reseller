@@ -65,7 +65,8 @@ for (const [name, sql] of [
 ]) {
   test(`${name}: يسجل الإصدار وتبقى البيانات`, async () => {
     const file = v1Db();
-    const { schema_migrations: _, ...original } = dump(file).data;
+    const { schema_migrations: _ignored, ...original } = dump(file).data;
+    void _ignored;
     exec(file, sql);
     await migrate(file);
     const { schema_migrations, ...rest } = dump(file).data;

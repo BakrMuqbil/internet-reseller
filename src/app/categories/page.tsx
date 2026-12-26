@@ -89,7 +89,14 @@ export default function CategoriesPage() {
   }, [search, statusFilter]);
 
   useEffect(() => {
-    void loadCategories();
+    let active = true;
+    const timer = window.setTimeout(() => {
+      if (active) void loadCategories();
+    }, 0);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
   }, [loadCategories]);
 
   function updateField(

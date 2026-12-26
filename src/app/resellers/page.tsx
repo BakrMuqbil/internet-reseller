@@ -87,7 +87,14 @@ export default function ResellersPage() {
   }, [search, statusFilter]);
 
   useEffect(() => {
-    void loadResellers();
+    let active = true;
+    const timer = window.setTimeout(() => {
+      if (active) void loadResellers();
+    }, 0);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
   }, [loadResellers]);
 
   function openAddForm() {

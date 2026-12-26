@@ -55,7 +55,14 @@ export default function Home() {
   }, [fromDate, toDate]);
 
   useEffect(() => {
-    void loadDashboard();
+    let active = true;
+    const timer = window.setTimeout(() => {
+      if (active) void loadDashboard();
+    }, 0);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
   }, [loadDashboard]);
 
   return (

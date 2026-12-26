@@ -23,10 +23,11 @@ export default function SearchInput({
   debounceMs = 300,
 }: SearchInputProps) {
   const [draft, setDraft] = useState(value);
-
-  useEffect(() => {
+  const [prevValue, setPrevValue] = useState(value);
+  if (prevValue !== value) {
+    setPrevValue(value);
     setDraft(value);
-  }, [value]);
+  }
 
   useEffect(() => {
     if (draft === value) return;

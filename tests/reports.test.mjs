@@ -44,9 +44,8 @@ const idle = (await make("بلا حركات")).id;
 for (const id of ids) {
   for (let month = 1; month <= 4; month++) {
     const delivery = await deliver(id, 5 + rand(20), day(month, 1 + rand(10)));
-    const payment = await pay(id, 100 + rand(2000), day(month, 11 + rand(10)));
-    let returned = null;
-    if (rand(2)) returned = await giveBack(id, delivery, 1 + rand(3), day(month, 21 + rand(5)));
+    await pay(id, 100 + rand(2000), day(month, 11 + rand(10)));
+    if (rand(2)) await giveBack(id, delivery, 1 + rand(3), day(month, 21 + rand(5)));
     // عكس في الشهر نفسه أو في شهر لاحق.
   }
 }

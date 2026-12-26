@@ -41,10 +41,10 @@ const deliver = (id, quantity) =>
   deliveryService.createAndPost({ reseller_id: id, document_date: "2026-03-05", items: [{ category_id: card.id, quantity }] });
 const pay = (id, amount) => paymentService.createAndPost({ reseller_id: id, amount, payment_date: "2026-03-10" });
 const d1 = await deliver(a.id, 10);
-const d2 = await deliver(b.id, 4);
+await deliver(b.id, 4);
 await pay(a.id, 300);
-const p2 = await pay(b.id, 100);
-const r1 = await returnService.createAndPost({
+await pay(b.id, 100);
+await returnService.createAndPost({
   reseller_id: a.id,
   return_date: "2026-03-12",
   items: [{ delivery_item_id: d1.items[0].id, quantity: 2 }],

@@ -1,0 +1,655 @@
+{
+ "database": "internet_reseller_manager",
+ "version": 1,
+ "encrypted": false,
+ "mode": "full",
+ "tables": [
+  {
+   "name": "resellers",
+   "schema": [
+    {
+     "column": "id",
+     "value": "INTEGER PRIMARY KEY AUTOINCREMENT"
+    },
+    {
+     "column": "name",
+     "value": "TEXT NOT NULL"
+    },
+    {
+     "column": "contact_person",
+     "value": "TEXT"
+    },
+    {
+     "column": "phone",
+     "value": "TEXT"
+    },
+    {
+     "column": "address",
+     "value": "TEXT"
+    },
+    {
+     "column": "notes",
+     "value": "TEXT"
+    },
+    {
+     "column": "status",
+     "value": "TEXT NOT NULL DEFAULT 'active'    CHECK (status IN ('active', 'inactive'))"
+    },
+    {
+     "column": "created_at",
+     "value": "TEXT NOT NULL"
+    },
+    {
+     "column": "updated_at",
+     "value": "TEXT NOT NULL"
+    }
+   ],
+   "values": [
+    [
+     1,
+     "نقطة أ",
+     null,
+     null,
+     null,
+     null,
+     "active",
+     "2026-12-24T01:06:16.426Z",
+     "2026-12-24T01:06:16.426Z"
+    ]
+   ]
+  },
+  {
+   "name": "card_categories",
+   "schema": [
+    {
+     "column": "id",
+     "value": "INTEGER PRIMARY KEY AUTOINCREMENT"
+    },
+    {
+     "column": "name",
+     "value": "TEXT NOT NULL"
+    },
+    {
+     "column": "face_value",
+     "value": "INTEGER CHECK (face_value IS NULL OR face_value >= 0)"
+    },
+    {
+     "column": "wholesale_price",
+     "value": "INTEGER NOT NULL CHECK (wholesale_price >= 0)"
+    },
+    {
+     "column": "retail_price",
+     "value": "INTEGER CHECK (retail_price IS NULL OR retail_price >= 0)"
+    },
+    {
+     "column": "description",
+     "value": "TEXT"
+    },
+    {
+     "column": "status",
+     "value": "TEXT NOT NULL DEFAULT 'active'    CHECK (status IN ('active', 'inactive'))"
+    },
+    {
+     "column": "created_at",
+     "value": "TEXT NOT NULL"
+    },
+    {
+     "column": "updated_at",
+     "value": "TEXT NOT NULL"
+    }
+   ],
+   "values": [
+    [
+     1,
+     "فئة 100",
+     null,
+     90,
+     null,
+     null,
+     "active",
+     "2026-12-24T01:06:16.427Z",
+     "2026-12-24T01:06:16.427Z"
+    ]
+   ]
+  },
+  {
+   "name": "deliveries",
+   "schema": [
+    {
+     "column": "id",
+     "value": "INTEGER PRIMARY KEY AUTOINCREMENT"
+    },
+    {
+     "column": "document_number",
+     "value": "TEXT NOT NULL UNIQUE"
+    },
+    {
+     "column": "reseller_id",
+     "value": "INTEGER NOT NULL"
+    },
+    {
+     "column": "document_date",
+     "value": "TEXT NOT NULL"
+    },
+    {
+     "column": "status",
+     "value": "TEXT NOT NULL DEFAULT 'draft'    CHECK (status IN ('draft', 'posted', 'reversed'))"
+    },
+    {
+     "column": "total_amount",
+     "value": "INTEGER NOT NULL DEFAULT 0 CHECK (total_amount >= 0)"
+    },
+    {
+     "column": "notes",
+     "value": "TEXT"
+    },
+    {
+     "column": "created_at",
+     "value": "TEXT NOT NULL"
+    },
+    {
+     "column": "updated_at",
+     "value": "TEXT NOT NULL"
+    },
+    {
+     "column": "posted_at",
+     "value": "TEXT"
+    },
+    {
+     "column": "reversed_at",
+     "value": "TEXT"
+    },
+    {
+     "foreignkey": "reseller_id",
+     "value": "REFERENCES resellers(id)"
+    }
+   ],
+   "indexes": [
+    {
+     "name": "idx_deliveries_reseller_date",
+     "value": "reseller_id, document_date"
+    }
+   ],
+   "values": [
+    [
+     1,
+     "DL-20261224010616",
+     1,
+     "2026-12-01",
+     "posted",
+     900,
+     null,
+     "2026-12-24T01:06:16.428Z",
+     "2026-12-24T01:06:16.428Z",
+     "2026-12-24T01:06:16.428Z",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "delivery_items",
+   "schema": [
+    {
+     "column": "id",
+     "value": "INTEGER PRIMARY KEY AUTOINCREMENT"
+    },
+    {
+     "column": "delivery_id",
+     "value": "INTEGER NOT NULL"
+    },
+    {
+     "column": "category_id",
+     "value": "INTEGER NOT NULL"
+    },
+    {
+     "column": "quantity",
+     "value": "INTEGER NOT NULL CHECK (quantity > 0)"
+    },
+    {
+     "column": "unit_price",
+     "value": "INTEGER NOT NULL CHECK (unit_price >= 0)"
+    },
+    {
+     "column": "subtotal",
+     "value": "INTEGER NOT NULL CHECK (subtotal >= 0)"
+    },
+    {
+     "column": "created_at",
+     "value": "TEXT NOT NULL"
+    },
+    {
+     "foreignkey": "delivery_id",
+     "value": "REFERENCES deliveries(id)"
+    },
+    {
+     "foreignkey": "category_id",
+     "value": "REFERENCES card_categories(id)"
+    }
+   ],
+   "indexes": [
+    {
+     "name": "idx_delivery_items_delivery",
+     "value": "delivery_id"
+    }
+   ],
+   "values": [
+    [
+     1,
+     1,
+     1,
+     10,
+     90,
+     900,
+     "2026-12-24T01:06:16.428Z"
+    ]
+   ]
+  },
+  {
+   "name": "payments",
+   "schema": [
+    {
+     "column": "id",
+     "value": "INTEGER PRIMARY KEY AUTOINCREMENT"
+    },
+    {
+     "column": "document_number",
+     "value": "TEXT NOT NULL UNIQUE"
+    },
+    {
+     "column": "reseller_id",
+     "value": "INTEGER NOT NULL"
+    },
+    {
+     "column": "amount",
+     "value": "INTEGER NOT NULL CHECK (amount > 0)"
+    },
+    {
+     "column": "payment_date",
+     "value": "TEXT NOT NULL"
+    },
+    {
+     "column": "payment_method",
+     "value": "TEXT"
+    },
+    {
+     "column": "notes",
+     "value": "TEXT"
+    },
+    {
+     "column": "status",
+     "value": "TEXT NOT NULL DEFAULT 'draft'    CHECK (status IN ('draft', 'posted', 'reversed'))"
+    },
+    {
+     "column": "created_at",
+     "value": "TEXT NOT NULL"
+    },
+    {
+     "column": "updated_at",
+     "value": "TEXT NOT NULL"
+    },
+    {
+     "column": "posted_at",
+     "value": "TEXT"
+    },
+    {
+     "column": "reversed_at",
+     "value": "TEXT"
+    },
+    {
+     "foreignkey": "reseller_id",
+     "value": "REFERENCES resellers(id)"
+    }
+   ],
+   "indexes": [
+    {
+     "name": "idx_payments_reseller_date",
+     "value": "reseller_id, payment_date"
+    }
+   ],
+   "values": [
+    [
+     1,
+     "PY-20261224010616",
+     1,
+     300,
+     "2026-12-02",
+     null,
+     null,
+     "posted",
+     "2026-12-24T01:06:16.429Z",
+     "2026-12-24T01:06:16.429Z",
+     "2026-12-24T01:06:16.429Z",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "returns",
+   "schema": [
+    {
+     "column": "id",
+     "value": "INTEGER PRIMARY KEY AUTOINCREMENT"
+    },
+    {
+     "column": "document_number",
+     "value": "TEXT NOT NULL UNIQUE"
+    },
+    {
+     "column": "reseller_id",
+     "value": "INTEGER NOT NULL"
+    },
+    {
+     "column": "return_date",
+     "value": "TEXT NOT NULL"
+    },
+    {
+     "column": "status",
+     "value": "TEXT NOT NULL DEFAULT 'draft'    CHECK (status IN ('draft', 'posted', 'reversed'))"
+    },
+    {
+     "column": "total_amount",
+     "value": "INTEGER NOT NULL DEFAULT 0 CHECK (total_amount >= 0)"
+    },
+    {
+     "column": "notes",
+     "value": "TEXT"
+    },
+    {
+     "column": "created_at",
+     "value": "TEXT NOT NULL"
+    },
+    {
+     "column": "updated_at",
+     "value": "TEXT NOT NULL"
+    },
+    {
+     "column": "posted_at",
+     "value": "TEXT"
+    },
+    {
+     "column": "reversed_at",
+     "value": "TEXT"
+    },
+    {
+     "foreignkey": "reseller_id",
+     "value": "REFERENCES resellers(id)"
+    }
+   ],
+   "indexes": [
+    {
+     "name": "idx_returns_reseller_date",
+     "value": "reseller_id, return_date"
+    }
+   ]
+  },
+  {
+   "name": "return_items",
+   "schema": [
+    {
+     "column": "id",
+     "value": "INTEGER PRIMARY KEY AUTOINCREMENT"
+    },
+    {
+     "column": "return_id",
+     "value": "INTEGER NOT NULL"
+    },
+    {
+     "column": "delivery_item_id",
+     "value": "INTEGER NOT NULL"
+    },
+    {
+     "column": "quantity",
+     "value": "INTEGER NOT NULL CHECK (quantity > 0)"
+    },
+    {
+     "column": "unit_price",
+     "value": "INTEGER NOT NULL CHECK (unit_price >= 0)"
+    },
+    {
+     "column": "subtotal",
+     "value": "INTEGER NOT NULL CHECK (subtotal >= 0)"
+    },
+    {
+     "column": "created_at",
+     "value": "TEXT NOT NULL"
+    },
+    {
+     "foreignkey": "return_id",
+     "value": "REFERENCES returns(id)"
+    },
+    {
+     "foreignkey": "delivery_item_id",
+     "value": "REFERENCES delivery_items(id)"
+    }
+   ],
+   "indexes": [
+    {
+     "name": "idx_return_items_delivery_item",
+     "value": "delivery_item_id"
+    }
+   ]
+  },
+  {
+   "name": "account_transactions",
+   "schema": [
+    {
+     "column": "id",
+     "value": "INTEGER PRIMARY KEY AUTOINCREMENT"
+    },
+    {
+     "column": "reseller_id",
+     "value": "INTEGER NOT NULL"
+    },
+    {
+     "column": "transaction_date",
+     "value": "TEXT NOT NULL"
+    },
+    {
+     "column": "transaction_type",
+     "value": "TEXT NOT NULL"
+    },
+    {
+     "column": "reference_type",
+     "value": "TEXT NOT NULL"
+    },
+    {
+     "column": "reference_id",
+     "value": "INTEGER NOT NULL"
+    },
+    {
+     "column": "description",
+     "value": "TEXT"
+    },
+    {
+     "column": "debit",
+     "value": "INTEGER NOT NULL DEFAULT 0 CHECK (debit >= 0)"
+    },
+    {
+     "column": "credit",
+     "value": "INTEGER NOT NULL DEFAULT 0 CHECK (credit >= 0)"
+    },
+    {
+     "column": "reversal_of",
+     "value": "INTEGER"
+    },
+    {
+     "column": "created_at",
+     "value": "TEXT NOT NULL"
+    },
+    {
+     "column": "CHECK",
+     "value": "(NOT (debit > 0 AND credit > 0))"
+    },
+    {
+     "column": "CHECK",
+     "value": "(debit > 0 OR credit > 0)"
+    },
+    {
+     "foreignkey": "reseller_id",
+     "value": "REFERENCES resellers(id)"
+    },
+    {
+     "foreignkey": "reversal_of",
+     "value": "REFERENCES account_transactions(id)"
+    }
+   ],
+   "indexes": [
+    {
+     "name": "idx_transactions_reseller_date",
+     "value": "reseller_id, transaction_date"
+    },
+    {
+     "name": "idx_transactions_original_reference",
+     "value": "reference_type, reference_id",
+     "mode": "UNIQUE"
+    }
+   ],
+   "values": [
+    [
+     1,
+     1,
+     "2026-12-24",
+     "opening_balance",
+     "opening_balance",
+     1,
+     "رصيد افتتاحي مدين",
+     500,
+     0,
+     null,
+     "2026-12-24T01:06:16.426Z"
+    ],
+    [
+     2,
+     1,
+     "2026-12-01",
+     "delivery",
+     "delivery",
+     1,
+     "سند تسليم رقم DL-20261224010616",
+     900,
+     0,
+     null,
+     "2026-12-24T01:06:16.428Z"
+    ],
+    [
+     3,
+     1,
+     "2026-12-02",
+     "payment",
+     "payment",
+     1,
+     "سند تحصيل رقم PY-20261224010616",
+     0,
+     300,
+     null,
+     "2026-12-24T01:06:16.429Z"
+    ]
+   ]
+  },
+  {
+   "name": "settings",
+   "schema": [
+    {
+     "column": "key",
+     "value": "TEXT PRIMARY KEY"
+    },
+    {
+     "column": "value",
+     "value": "TEXT NOT NULL"
+    },
+    {
+     "column": "updated_at",
+     "value": "TEXT NOT NULL"
+    }
+   ],
+   "values": [
+    [
+     "business_name",
+     "متجر, (تجريبي)",
+     "2026-12-01"
+    ]
+   ]
+  },
+  {
+   "name": "audit_logs",
+   "schema": [
+    {
+     "column": "id",
+     "value": "INTEGER PRIMARY KEY AUTOINCREMENT"
+    },
+    {
+     "column": "action",
+     "value": "TEXT NOT NULL"
+    },
+    {
+     "column": "entity_type",
+     "value": "TEXT NOT NULL"
+    },
+    {
+     "column": "entity_id",
+     "value": "INTEGER"
+    },
+    {
+     "column": "details",
+     "value": "TEXT"
+    },
+    {
+     "column": "created_at",
+     "value": "TEXT NOT NULL"
+    }
+   ],
+   "indexes": [
+    {
+     "name": "idx_audit_logs_entity",
+     "value": "entity_type, entity_id"
+    }
+   ],
+   "values": [
+    [
+     1,
+     "create_and_post",
+     "delivery",
+     1,
+     "{\"document_number\":\"DL-20261224010616\",\"reseller_id\":1,\"total_amount\":900,\"items_count\":1}",
+     "2026-12-24T01:06:16.428Z"
+    ],
+    [
+     2,
+     "create_and_post",
+     "payment",
+     1,
+     "{\"document_number\":\"PY-20261224010616\",\"reseller_id\":1,\"amount\":300,\"payment_method\":null}",
+     "2026-12-24T01:06:16.429Z"
+    ],
+    [
+     3,
+     "update",
+     "settings",
+     null,
+     "{\"a\":\"b,c\"}",
+     "2026-12-01"
+    ]
+   ]
+  },
+  {
+   "name": "schema_migrations",
+   "schema": [
+    {
+     "column": "version",
+     "value": "INTEGER PRIMARY KEY"
+    },
+    {
+     "column": "applied_at",
+     "value": "TEXT NOT NULL"
+    }
+   ],
+   "values": [
+    [
+     1,
+     "2026-12-24T01:06:16.422Z"
+    ]
+   ]
+  }
+ ],
+ "overwrite": true
+}

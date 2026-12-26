@@ -1,0 +1,143 @@
+{
+  "format": "internet-reseller-manager",
+  "version": 1,
+  "exportedAt": "2026-12-24T01:06:16.430Z",
+  "tables": {
+    "resellers": [
+      {
+        "id": 1,
+        "name": "نقطة أ",
+        "contact_person": null,
+        "phone": null,
+        "address": null,
+        "notes": null,
+        "status": "active",
+        "created_at": "2026-12-24T01:06:16.426Z",
+        "updated_at": "2026-12-24T01:06:16.426Z"
+      }
+    ],
+    "card_categories": [
+      {
+        "id": 1,
+        "name": "فئة 100",
+        "face_value": null,
+        "wholesale_price": 90,
+        "retail_price": null,
+        "description": null,
+        "status": "active",
+        "created_at": "2026-12-24T01:06:16.427Z",
+        "updated_at": "2026-12-24T01:06:16.427Z"
+      }
+    ],
+    "deliveries": [
+      {
+        "id": 1,
+        "document_number": "DL-20261224010616",
+        "reseller_id": 1,
+        "document_date": "2026-12-01",
+        "status": "posted",
+        "total_amount": 900,
+        "notes": null,
+        "created_at": "2026-12-24T01:06:16.428Z",
+        "updated_at": "2026-12-24T01:06:16.428Z",
+        "posted_at": "2026-12-24T01:06:16.428Z",
+        "reversed_at": null
+      }
+    ],
+    "delivery_items": [
+      {
+        "id": 1,
+        "delivery_id": 1,
+        "category_id": 1,
+        "quantity": 10,
+        "unit_price": 90,
+        "subtotal": 900,
+        "created_at": "2026-12-24T01:06:16.428Z"
+      }
+    ],
+    "payments": [
+      {
+        "id": 1,
+        "document_number": "PY-20261224010616",
+        "reseller_id": 1,
+        "amount": 300,
+        "payment_date": "2026-12-02",
+        "payment_method": null,
+        "notes": null,
+        "status": "posted",
+        "created_at": "2026-12-24T01:06:16.429Z",
+        "updated_at": "2026-12-24T01:06:16.429Z",
+        "posted_at": "2026-12-24T01:06:16.429Z",
+        "reversed_at": null
+      }
+    ],
+    "returns": [],
+    "return_items": [],
+    "account_transactions": [
+      {
+        "id": 1,
+        "reseller_id": 1,
+        "transaction_date": "2026-12-24",
+        "transaction_type": "opening_balance",
+        "reference_type": "opening_balance",
+        "reference_id": 1,
+        "description": "رصيد افتتاحي مدين",
+        "debit": 500,
+        "credit": 0,
+        "reversal_of": null,
+        "created_at": "2026-12-24T01:06:16.426Z"
+      },
+      {
+        "id": 2,
+        "reseller_id": 1,
+        "transaction_date": "2026-12-01",
+        "transaction_type": "delivery",
+        "reference_type": "delivery",
+        "reference_id": 1,
+        "description": "سند تسليم رقم DL-20261224010616",
+        "debit": 900,
+        "credit": 0,
+        "reversal_of": null,
+        "created_at": "2026-12-24T01:06:16.428Z"
+      },
+      {
+        "id": 3,
+        "reseller_id": 1,
+        "transaction_date": "2026-12-02",
+        "transaction_type": "payment",
+        "reference_type": "payment",
+        "reference_id": 1,
+        "description": "سند تحصيل رقم PY-20261224010616",
+        "debit": 0,
+        "credit": 300,
+        "reversal_of": null,
+        "created_at": "2026-12-24T01:06:16.429Z"
+      }
+    ],
+    "settings": [],
+    "audit_logs": [
+      {
+        "id": 1,
+        "action": "create_and_post",
+        "entity_type": "delivery",
+        "entity_id": 1,
+        "details": "{\"document_number\":\"DL-20261224010616\",\"reseller_id\":1,\"total_amount\":900,\"items_count\":1}",
+        "created_at": "2026-12-24T01:06:16.428Z"
+      },
+      {
+        "id": 2,
+        "action": "create_and_post",
+        "entity_type": "payment",
+        "entity_id": 1,
+        "details": "{\"document_number\":\"PY-20261224010616\",\"reseller_id\":1,\"amount\":300,\"payment_method\":null}",
+        "created_at": "2026-12-24T01:06:16.429Z"
+      }
+    ],
+    "schema_migrations": [
+      {
+        "version": 1,
+        "applied_at": "2026-12-24T01:06:16.422Z"
+      }
+    ]
+  }
+}

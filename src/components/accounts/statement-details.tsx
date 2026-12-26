@@ -4,6 +4,7 @@ import StatementSummaryCard from "@/components/accounts/statement-summary-card";
 import DateDisplay from "@/components/data-display/date-display";
 import { formatBalance, formatMoney } from "@/components/accounts/helpers";
 import type { AccountStatement, AccountTransaction } from "@/lib/repositories/account.types";
+import { printDocument } from "@/lib/printing/print-document";
 
 interface Props {
   statement: AccountStatement;
@@ -33,7 +34,7 @@ export default function StatementDetails({ statement, onOpenTransaction }: Props
         />
         <button
           type="button"
-          onClick={() => window.print()}
+          onClick={() => void printDocument("كشف الحساب")}
           className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#2864D8] px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-blue-700"
         >
           <span aria-hidden="true">⎙</span>

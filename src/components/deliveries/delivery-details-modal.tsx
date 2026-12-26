@@ -1,5 +1,6 @@
 "use client";
 
+import { printDocument } from "@/lib/printing/print-document";
 import Modal from "@/components/ui/modal";
 import DateDisplay from "@/components/data-display/date-display";
 import StatusBadge from "@/components/data-display/status-badge";
@@ -38,7 +39,7 @@ export default function DeliveryDetailsModal({ delivery, onClose, onDelete, dele
           )}
           <button
             type="button"
-            onClick={() => window.print()}
+            onClick={() => void printDocument("سند التسليم")}
             className="no-print inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-[#2864D8] px-4 py-2 text-sm font-bold text-white hover:bg-blue-700"
           >
             <span aria-hidden="true">⎙</span>

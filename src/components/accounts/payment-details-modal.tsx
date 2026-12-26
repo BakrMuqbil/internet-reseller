@@ -1,5 +1,6 @@
 "use client";
 
+import { printDocument } from "@/lib/printing/print-document";
 import Modal from "@/components/ui/modal";
 import DateDisplay from "@/components/data-display/date-display";
 import StatusBadge from "@/components/data-display/status-badge";
@@ -31,7 +32,7 @@ export default function PaymentDetailsModal({ payment, onClose, onDelete, deleti
           </button>}
           <button
             type="button"
-            onClick={() => window.print()}
+            onClick={() => void printDocument("سند التحصيل")}
             className="no-print min-h-10 rounded-xl bg-[#2864D8] px-4 py-2 text-sm font-bold text-white hover:bg-blue-700"
           >
             طباعة سند التحصيل

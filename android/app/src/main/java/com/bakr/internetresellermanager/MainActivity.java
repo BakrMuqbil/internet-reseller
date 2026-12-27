@@ -12,6 +12,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(NativePrinterPlugin.class);
+        registerPlugin(NativeLicensePlugin.class);
 
         super.onCreate(savedInstanceState);
 

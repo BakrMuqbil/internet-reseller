@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import DatabaseBootstrap from "@/components/providers/database-bootstrap";
 import AppShell from "@/components/layout/app-shell";
+import LicenseGate from "@/components/license/license-gate";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,8 +33,10 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full">
-        <DatabaseBootstrap />
-        <AppShell>{children}</AppShell>
+        <LicenseGate>
+  <DatabaseBootstrap />
+  <AppShell>{children}</AppShell>
+</LicenseGate>
       </body>
     </html>
   );

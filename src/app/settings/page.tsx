@@ -3,6 +3,7 @@
 
 import { errorText } from "@/lib/utils/errors";
 import SettingsForm from "@/components/settings/settings-form";
+import { AboutCard } from "@/components/settings/AboutCard";
 import { useEffect, useState, type FormEvent } from "react";
 import { settingsService } from "@/lib/services/settings.service";
 import type { AppSettings } from "@/lib/repositories/settings.types";
@@ -97,6 +98,7 @@ export default function SettingsPage() {
         onFieldChange={updateField}
         onSubmit={handleSubmit}
       />
+      <AboutCard />
     </main>
   );
 }

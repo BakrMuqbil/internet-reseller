@@ -1,3 +1,4 @@
+
 "use client";
 
 import { errorText } from "@/lib/utils/errors";
@@ -42,6 +43,10 @@ export default function AccountsPage() {
   const [selectedPayment, setSelectedPayment] = useState<Payment | null>(null);
   const [selectedReturn, setSelectedReturn] = useState<SalesReturn | null>(null);
 
+  const selectedBalance = balances.find(
+    (item) => item.reseller_id === Number(selectedReseller),
+  );
+
   useEffect(() => {
     let active = true;
 
@@ -61,6 +66,7 @@ export default function AccountsPage() {
     }
 
     void loadResellers();
+
     return () => {
       active = false;
     };
@@ -75,10 +81,13 @@ export default function AccountsPage() {
     try {
       setStatementLoading(true);
       setError("");
+      setSuccessMessage("");
       setStatement(null);
+
       const result = await accountService.getStatement({
         reseller_id: Number(selectedReseller),
       });
+
       setStatement(result);
     } catch (err) {
       setError(errorText(err, "تعذر تحميل كشف الحساب."));
@@ -87,22 +96,41 @@ export default function AccountsPage() {
     }
   }
 
-  async function deleteSelectedVoucher(kind: "delivery" | "payment" | "return", id: number) {
+  async function deleteSelectedVoucher(
+    kind: "delivery" | "payment" | "return",
+    id: number,
+  ) {
     if (deletingVoucher) return;
-    const confirmed = window.confirm("هل أنت متأكد من حذف هذا السند وجميع الحركات المالية المرتبطة به؟ سيتم تحديث الرصيد والتقارير بعد الحذف.");
+
+    const confirmed = window.confirm(
+      "هل أنت متأكد من حذف هذا السند وجميع الحركات المالية المرتبطة به؟ سيتم تحديث الرصيد والتقارير بعد الحذف.",
+    );
+
     if (!confirmed) return;
+
     try {
       setDeletingVoucher(true);
-      if (kind === "delivery") await deliveryService.delete(id);
-      else if (kind === "payment") await paymentService.delete(id);
-      else await returnService.delete(id);
+
+      if (kind === "delivery") {
+        await deliveryService.delete(id);
+      } else if (kind === "payment") {
+        await paymentService.delete(id);
+      } else {
+        await returnService.delete(id);
+      }
+
       setSelectedDelivery(null);
       setSelectedPayment(null);
       setSelectedReturn(null);
+
       const freshBalances = await accountService.listBalances();
       setBalances(freshBalances);
+
       if (selectedReseller) {
-        const freshStatement = await accountService.getStatement({ reseller_id: Number(selectedReseller) });
+        const freshStatement = await accountService.getStatement({
+          reseller_id: Number(selectedReseller),
+        });
+
         setStatement(freshStatement);
       }
     } catch (err) {
@@ -114,8 +142,13 @@ export default function AccountsPage() {
 
   async function resetSelectedAccount() {
     if (!selectedReseller || resetting) return;
-    const selected = balances.find((item) => item.reseller_id === Number(selectedReseller));
+
+    const selected = balances.find(
+      (item) => item.reseller_id === Number(selectedReseller),
+    );
+
     if (!selected) return;
+
     if (selected.balance !== 0) {
       setError("لا يمكن تصفير الحساب إلا عندما يكون الرصيد صفرًا تمامًا.");
       return;
@@ -124,15 +157,22 @@ export default function AccountsPage() {
     const confirmed = window.confirm(
       `تحذير: سيتم حذف جميع سندات التسليم والتحصيل والمرتجعات والحركات المالية المرتبطة بنقطة البيع "${selected.reseller_name}" نهائيًا. لا يمكن التراجع عن العملية من داخل التطبيق. هل تريد المتابعة؟`,
     );
+
     if (!confirmed) return;
 
     try {
       setResetting(true);
       setError("");
-      const result = await resellerService.resetAccount(Number(selectedReseller));
+      setSuccessMessage("");
+
+      const result = await resellerService.resetAccount(
+        Number(selectedReseller),
+      );
+
       const freshBalances = await accountService.listBalances();
       setBalances(freshBalances);
       setStatement(null);
+
       setSuccessMessage(
         `تم تصفير الحساب بنجاح. حُذف ${result.deleted_deliveries} تسليم و${result.deleted_payments} تحصيل و${result.deleted_returns} مرتجع.`,
       );
@@ -143,13 +183,16 @@ export default function AccountsPage() {
     }
   }
 
-  async function openTransactionDetails(transaction: AccountTransaction) {
+  async function openTransactionDetails(
+    transaction: AccountTransaction,
+  ) {
     if (!transaction.reference_id || !transaction.reference_type) {
       setError("لا توجد تفاصيل مستند مرتبطة بهذه الحركة.");
       return;
     }
 
     if (detailsLoading) return;
+
     setDetailsLoading(true);
     setError("");
     setSelectedDelivery(null);
@@ -158,19 +201,39 @@ export default function AccountsPage() {
 
     try {
       if (transaction.reference_type === "delivery") {
-        const delivery = await deliveryService.getById(transaction.reference_id);
-        if (!delivery) throw new Error("سند التسليم المرتبط بالحركة غير موجود.");
+        const delivery = await deliveryService.getById(
+          transaction.reference_id,
+        );
+
+        if (!delivery) {
+          throw new Error("سند التسليم المرتبط بالحركة غير موجود.");
+        }
+
         setSelectedDelivery(delivery);
       } else if (transaction.reference_type === "payment") {
-        const payment = await paymentService.getById(transaction.reference_id);
-        if (!payment) throw new Error("سند التحصيل المرتبط بالحركة غير موجود.");
+        const payment = await paymentService.getById(
+          transaction.reference_id,
+        );
+
+        if (!payment) {
+          throw new Error("سند التحصيل المرتبط بالحركة غير موجود.");
+        }
+
         setSelectedPayment(payment);
       } else if (transaction.reference_type === "return") {
-        const salesReturn = await returnService.getById(transaction.reference_id);
-        if (!salesReturn) throw new Error("سند المرتجع المرتبط بالحركة غير موجود.");
+        const salesReturn = await returnService.getById(
+          transaction.reference_id,
+        );
+
+        if (!salesReturn) {
+          throw new Error("سند المرتجع المرتبط بالحركة غير موجود.");
+        }
+
         setSelectedReturn(salesReturn);
       } else {
-        throw new Error("تفاصيل هذا النوع من الحركات غير متاحة للعرض حاليًا.");
+        throw new Error(
+          "تفاصيل هذا النوع من الحركات غير متاحة للعرض حاليًا.",
+        );
       }
     } catch (err) {
       setError(errorText(err, "تعذر تحميل تفاصيل الحركة."));
@@ -186,8 +249,12 @@ export default function AccountsPage() {
           <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8F0FF] text-xl font-bold text-[#2864D8]">
             ر.ي
           </span>
+
           <div>
-            <h1 className="text-xl font-extrabold text-[#17243B] sm:text-2xl">الحسابات</h1>
+            <h1 className="text-xl font-extrabold text-[#17243B] sm:text-2xl">
+              الحسابات
+            </h1>
+
             <p className="mt-1 text-xs text-slate-500 sm:text-sm">
               عرض كشف الحساب الكامل وتفاصيل سندات التسليم والتحصيل
             </p>
@@ -195,7 +262,12 @@ export default function AccountsPage() {
         </header>
 
         {successMessage && (
-          <div role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm font-semibold text-emerald-700">{successMessage}</div>
+          <div
+            role="status"
+            className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm font-semibold text-emerald-700"
+          >
+            {successMessage}
+          </div>
         )}
 
         {error && (
@@ -204,6 +276,7 @@ export default function AccountsPage() {
             className="flex items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700"
           >
             <span>{error}</span>
+
             <button
               type="button"
               onClick={() => setError("")}
@@ -224,23 +297,57 @@ export default function AccountsPage() {
               setSelectedReseller(value);
               setStatement(null);
               setError("");
+              setSuccessMessage("");
             }}
             onSubmit={() => void loadStatement()}
           />
 
-          {statementLoading && <LoadingState message="جارٍ تحميل كشف الحساب..." />}
+          {statementLoading && (
+            <LoadingState message="جارٍ تحميل كشف الحساب..." />
+          )}
 
           {detailsLoading && (
-            <div role="status" className="rounded-xl bg-blue-50 p-3 text-sm font-semibold text-blue-700">
+            <div
+              role="status"
+              className="rounded-xl bg-blue-50 p-3 text-sm font-semibold text-blue-700"
+            >
               جارٍ تحميل تفاصيل السند...
             </div>
           )}
 
           {statement && !statementLoading && (
-            <StatementDetails
-              statement={statement}
-              onOpenTransaction={(transaction) => void openTransactionDetails(transaction)}
-            />
+            <>
+              <StatementDetails
+                statement={statement}
+                onOpenTransaction={(transaction) =>
+                  void openTransactionDetails(transaction)
+                }
+              />
+
+              {selectedBalance?.balance === 0 && (
+                <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
+                  <h3 className="font-bold text-amber-900">
+                    تصفير حساب نقطة البيع
+                  </h3>
+
+                  <p className="mt-2 text-sm leading-6 text-amber-800">
+                    الرصيد الحالي صفر. يمكنك تصفير الحساب وحذف جميع السندات
+                    والحركات المالية المرتبطة به، مع الاحتفاظ ببيانات نقطة البيع.
+                  </p>
+
+                  <button
+                    type="button"
+                    onClick={() => void resetSelectedAccount()}
+                    disabled={resetting}
+                    className="mt-4 min-h-11 w-full rounded-xl bg-amber-600 px-4 py-3 text-sm font-bold text-white hover:bg-amber-700 disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    {resetting
+                      ? "جارٍ تصفير الحساب..."
+                      : "تصفير الحساب"}
+                  </button>
+                </div>
+              )}
+            </>
           )}
         </section>
 
@@ -249,7 +356,9 @@ export default function AccountsPage() {
             delivery={selectedDelivery}
             onClose={() => setSelectedDelivery(null)}
             deleting={deletingVoucher}
-            onDelete={() => void deleteSelectedVoucher("delivery", selectedDelivery.id)}
+            onDelete={() =>
+              void deleteSelectedVoucher("delivery", selectedDelivery.id)
+            }
           />
         )}
 
@@ -258,7 +367,9 @@ export default function AccountsPage() {
             salesReturn={selectedReturn}
             onClose={() => setSelectedReturn(null)}
             deleting={deletingVoucher}
-            onDelete={() => void deleteSelectedVoucher("return", selectedReturn.id)}
+            onDelete={() =>
+              void deleteSelectedVoucher("return", selectedReturn.id)
+            }
           />
         )}
 
@@ -267,7 +378,9 @@ export default function AccountsPage() {
             payment={selectedPayment}
             onClose={() => setSelectedPayment(null)}
             deleting={deletingVoucher}
-            onDelete={() => void deleteSelectedVoucher("payment", selectedPayment.id)}
+            onDelete={() =>
+              void deleteSelectedVoucher("payment", selectedPayment.id)
+            }
           />
         )}
       </div>

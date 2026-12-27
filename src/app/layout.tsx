@@ -21,6 +21,12 @@ export const metadata: Metadata = {
   description: "نظام إدارة نقاط بيع وموزعي كروت الإنترنت",
 };
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{

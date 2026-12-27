@@ -1,11 +1,8 @@
-
 package com.bakr.internetresellermanager;
 
 import android.os.Bundle;
 import android.graphics.Color;
-import android.view.View;
 
-import androidx.activity.EdgeToEdge;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 
@@ -15,15 +12,20 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
         registerPlugin(NativePrinterPlugin.class);
         registerPlugin(NativeLicensePlugin.class);
 
         super.onCreate(savedInstanceState);
 
-        EdgeToEdge.enable(this);
+        // تفعيل الرسم خلف أشرطة النظام
+        WindowCompat.setDecorFitsSystemWindows(
+                getWindow(),
+                false
+        );
 
-        // لون شريط الحالة
-        getWindow().setStatusBarColor(Color.rgb(36, 73, 216));
+        // جعل شريط الحالة شفافاً
+        getWindow().setStatusBarColor(Color.TRANSPARENT);
 
         // جعل أيقونات الساعة والبطارية باللون الأبيض
         WindowInsetsControllerCompat controller =

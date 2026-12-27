@@ -1,11 +1,13 @@
-
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect } from "react";
 import { App as CapacitorApp } from "@capacitor/app";
 import { Capacitor } from "@capacitor/core";
-import SideMenu from "@/components/layout/side-menu";
+import { ArrowRight } from "lucide-react";
+
+import BottomNavigation from "@/components/layout/bottom-navigation";
+import { navigationItems } from "@/components/layout/navigation-items";
 
 export default function AppShell({
   children,
@@ -14,64 +16,29 @@ export default function AppShell({
 }) {
   const pathname = usePathname();
   const router = useRouter();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [prevPathname, setPrevPathname] = useState(pathname);
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
   const isHome = pathname === "/";
 
-  if (prevPathname !== pathname) {
-    setPrevPathname(pathname);
-    if (menuOpen) setMenuOpen(false);
-  }
+  const currentItem = navigationItems.find(
+    (item) =>
+      pathname === item.href ||
+      pathname.startsWith(`${item.href}/`)
+  );
 
-  useEffect(() => {
-    if (!menuOpen) return;
-
-    const menu = document.querySelector<HTMLElement>("[data-side-menu]");
-    const focusable = () => menu?.querySelectorAll<HTMLElement>(
-      'button:not([disabled]), a[href]:not([tabindex="-1"])',
-    );
-    const frame = window.requestAnimationFrame(() => focusable()?.[0]?.focus());
-
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        setMenuOpen(false);
-        return;
-      }
-      if (event.key !== "Tab") return;
-      const items = focusable();
-      if (!items?.length) return;
-      const first = items[0];
-      const last = items[items.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    }
-
-    const menuButton = menuButtonRef.current;
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      window.cancelAnimationFrame(frame);
-      window.removeEventListener("keydown", handleKeyDown);
-      menuButton?.focus();
-    };
-  }, [menuOpen]);
+  const pageTitle = isHome
+    ? "الرئيسية"
+    : currentItem?.label ?? "مدير موزعي الإنترنت";
 
   const handleBack = useCallback(() => {
-    if (menuOpen) {
-      setMenuOpen(false);
-      return;
-    }
-
-    // النافذة المفتوحة تُغلق أولًا (ولا تُغلق أثناء الحفظ).
     const modal = document.querySelector("[data-modal]");
+
     if (modal) {
-      modal.querySelector<HTMLButtonElement>('button[aria-label="إغلاق"]')?.click();
+      modal
+        .querySelector<HTMLButtonElement>(
+          'button[aria-label="إغلاق"]'
+        )
+        ?.click();
+
       return;
     }
 
@@ -87,7 +54,7 @@ export default function AppShell({
     if (confirmed && Capacitor.isNativePlatform()) {
       void CapacitorApp.exitApp();
     }
-  }, [menuOpen, isHome, router]);
+  }, [isHome, router]);
 
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;
@@ -113,61 +80,56 @@ export default function AppShell({
     };
   }, [handleBack]);
 
-  function isActive(href: string) {
-    if (href === "/") return pathname === "/";
-    return pathname === href || pathname.startsWith(`${href}/`);
-  }
-
   return (
-    <div className="min-h-screen bg-[#F3F6FB]">
+    <div className="min-h-screen w-full min-w-0 overflow-x-clip bg-[#F3F6FB]">
 
-      {/* زر فتح القائمة */}
-      <button
-        type="button"
-        onClick={() => setMenuOpen(true)}
-        ref={menuButtonRef}
-        aria-label="فتح القائمة الرئيسية"
-        aria-expanded={menuOpen}
-        aria-controls="app-side-menu"
-        className="fixed left-4 top-4 z-40 flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-200/70 bg-white text-2xl text-[#17243B] shadow-lg shadow-slate-900/10 transition hover:bg-blue-50 active:scale-95"
+      {/* الشريط العلوي */}
+      <header
+        className="relative z-30 w-full overflow-hidden bg-gradient-to-l from-[#2449D8] to-[#365DEB] text-white shadow-[0_4px_18px_rgba(36,73,216,0.16)]"
+        style={{
+          paddingTop: "env(safe-area-inset-top)",
+        }}
       >
-        ☰
-      </button>
+        <div className="relative flex h-[150px] w-full items-center justify-center px-4">
 
-      {/* خلفية القائمة */}
-      {menuOpen && (
-        <button
-          type="button"
-          aria-label="إغلاق القائمة"
-          onClick={() => setMenuOpen(false)}
-          className="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm"
-        />
-      )}
+          {/* عنوان الصفحة */}
+          <h1 className="relative z-10 translate-y-[30px] text-2xl font-extrabold tracking-wide">
+            {pageTitle}
+          </h1>
 
-      <SideMenu
-        menuOpen={menuOpen}
-        onClose={() => setMenuOpen(false)}
-        isActive={isActive}
-      />
-
-      {/* محتوى التطبيق */}
-      <main className="min-h-screen">
-        {!isHome && (
-          <div className="flex items-center px-4 pb-2 pt-4 sm:px-6">
+          {/* زر العودة للرئيسية */}
+          {!isHome && (
             <button
               type="button"
               onClick={() => router.replace("/")}
-              className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-600 shadow-sm transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 active:scale-95"
-              aria-label="العودة إلى الصفحة الرئيسية"
+              aria-label="العودة للرئيسية"
+              className="absolute right-4 top-[80%] z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-white transition hover:bg-white/10 active:scale-90"
             >
-              <span className="text-lg">→</span>
-              العودة للرئيسية
+              <ArrowRight size={27} strokeWidth={2.5} />
             </button>
-          </div>
-        )}
+          )}
 
+          {/* الزخارف */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-8 -top-10 h-32 w-32 rounded-full bg-white/[0.06]"
+          />
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-8 -bottom-16 h-36 w-36 rounded-full bg-white/[0.06]"
+          />
+        </div>
+      </header>
+
+      {/* محتوى الصفحة */}
+      <div className="min-h-[calc(100dvh-150px)] w-full min-w-0 pb-[calc(88px+env(safe-area-inset-bottom))]">
         {children}
-      </main>
+      </div>
+
+      {/* شريط التنقل السفلي */}
+      <BottomNavigation />
+
     </div>
   );
 }

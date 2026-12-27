@@ -1,10 +1,11 @@
+
 export default function HomeHeader() {
   return (
-    <header className="mb-7 text-center">
-      <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E8F0FF] text-[#2864D8]">
+    <header className="mb-6 flex items-center gap-3 rounded-2xl border border-[#E5EAF2] bg-white px-4 py-3 shadow-[0_3px_14px_rgba(31,52,86,0.04)]">
+      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E8F0FF] text-[#2864D8]">
         <svg
-          width="30"
-          height="30"
+          width="27"
+          height="27"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -20,17 +21,22 @@ export default function HomeHeader() {
         </svg>
       </div>
 
-      <h1 className="text-2xl font-extrabold tracking-tight text-[#17243B] sm:text-3xl">
-        شبكة العمدة
-      </h1>
+      <div className="min-w-0 flex-1">
+        <h1 className="text-lg font-extrabold tracking-tight text-[#17243B]">
+          شبكة العمدة
+        </h1>
 
-      <p className="mt-2 text-sm font-semibold text-[#64748B]">
-        القائمة الرئيسية
-      </p>
+        <p className="mt-1 text-xs font-medium text-[#64748B]">
+          نظام إدارة نقاط البيع والتوزيع
+        </p>
+      </div>
 
-      <p className="mt-2 text-xs text-[#94A3B8]">
-        جميع أدوات الإدارة في مكان واحد
-      </p>
+      <div className="flex shrink-0 flex-col items-center gap-1">
+        <span className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_0_3px_rgba(16,185,129,0.12)]" />
+        <span className="text-[9px] font-semibold text-[#94A3B8]">
+          نشط
+        </span>
+      </div>
     </header>
   );
 }

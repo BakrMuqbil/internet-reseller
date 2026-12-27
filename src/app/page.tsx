@@ -5,7 +5,7 @@ export default function HomePage() {
   return (
     <main
       dir="rtl"
-      className="min-h-screen bg-[#F3F6FB] px-4 pb-10 pt-15 text-[#17243B] sm:px-6"
+      className="min-h-screen bg-[#F3F6FB] px-4 pb-10 pt-5 text-[#17243B] sm:px-6"
     >
       <div className="mx-auto max-w-2xl">
         <HomeHeader />

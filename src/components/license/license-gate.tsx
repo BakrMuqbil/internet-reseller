@@ -10,12 +10,7 @@ interface LicenseGateProps {
   children: ReactNode;
 }
 
-type GateStatus =
-  | "loading"
-  | "activation"
-  | "active"
-  | "unsupported"
-  | "error";
+type GateStatus = "loading" | "activation" | "active" | "error";
 
 export default function LicenseGate({
   children,
@@ -30,10 +25,9 @@ export default function LicenseGate({
     let cancelled = false;
 
     async function initialize() {
+      // تجاوز التفعيل في المتصفح، مع الإبقاء عليه في Android.
       if (!Capacitor.isNativePlatform()) {
-        if (!cancelled) {
-          setStatus("unsupported");
-        }
+        setStatus("active");
         return;
       }
 
@@ -67,7 +61,9 @@ export default function LicenseGate({
         if (result.valid) {
           setStatus("active");
         } else {
-          setMessage("الترخيص المحفوظ غير صالح لهذا الجهاز. أدخل ترخيصًا صحيحًا.");
+          setMessage(
+            "الترخيص المحفوظ غير صالح لهذا الجهاز. أدخل ترخيصًا صحيحًا."
+          );
           setStatus("activation");
         }
       } catch {
@@ -155,24 +151,6 @@ export default function LicenseGate({
         <p className="text-sm text-gray-600">
           جارٍ التحقق من الترخيص...
         </p>
-      </main>
-    );
-  }
-
-  if (status === "unsupported") {
-    return (
-      <main
-        dir="rtl"
-        className="flex min-h-screen items-center justify-center bg-gray-50 p-6"
-      >
-        <section className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-6 text-center shadow-sm">
-          <h1 className="mb-3 text-xl font-bold text-gray-900">
-            تفعيل التطبيق
-          </h1>
-          <p className="text-sm leading-7 text-gray-600">
-            نظام التفعيل متاح من تطبيق Android فقط.
-          </p>
-        </section>
       </main>
     );
   }

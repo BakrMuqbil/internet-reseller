@@ -1,9 +1,12 @@
-
 "use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import {
+  useEffect,
+  useSyncExternalStore,
+} from "react";
+
 import MenuIcon from "@/components/layout/menu-icon";
 import { navigationItems } from "@/components/layout/navigation-items";
 
@@ -22,34 +25,93 @@ const HOME_ITEM = {
   icon: "dashboard",
 };
 
+const listeners = new Set<() => void>();
+
+function subscribe(callback: () => void) {
+  listeners.add(callback);
+
+  window.addEventListener("storage", callback);
+
+  return () => {
+    listeners.delete(callback);
+    window.removeEventListener("storage", callback);
+  };
+}
+
+function notifyListeners() {
+  listeners.forEach((callback) => callback());
+}
+
+function getSnapshot() {
+  try {
+    return (
+      localStorage.getItem(STORAGE_KEY) ??
+      JSON.stringify(DEFAULT_ITEMS)
+    );
+  } catch {
+    return JSON.stringify(DEFAULT_ITEMS);
+  }
+}
+
+function getServerSnapshot() {
+  return JSON.stringify(DEFAULT_ITEMS);
+}
+
+function readSavedItems(validPaths: string[]) {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if (!saved) return [];
+
+    const parsed: unknown = JSON.parse(saved);
+
+    if (!Array.isArray(parsed)) return [];
+
+    return parsed.filter(
+      (path): path is string =>
+        typeof path === "string" &&
+        validPaths.includes(path)
+    );
+  } catch {
+    return [];
+  }
+}
+
 export default function BottomNavigation() {
   const pathname = usePathname();
-  const [recentItems, setRecentItems] = useState<string[]>(
-    DEFAULT_ITEMS
+
+  const storedItems = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    getServerSnapshot
   );
 
-  useEffect(() => {
-    const validPaths = navigationItems.map((item) => item.href);
+  const validPaths = navigationItems.map(
+    (item) => item.href
+  );
 
-    let savedItems: string[] = [];
+  let recentItems: string[] = [];
 
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
+  try {
+    const parsed: unknown = JSON.parse(storedItems);
 
-      if (saved) {
-        const parsed: unknown = JSON.parse(saved);
-
-        if (Array.isArray(parsed)) {
-          savedItems = parsed.filter(
-            (path): path is string =>
-              typeof path === "string" &&
-              validPaths.includes(path)
-          );
-        }
-      }
-    } catch {
-      savedItems = [];
+    if (Array.isArray(parsed)) {
+      recentItems = parsed.filter(
+        (path): path is string =>
+          typeof path === "string" &&
+          validPaths.includes(path)
+      );
     }
+  } catch {
+    recentItems = [];
+  }
+
+  if (recentItems.length === 0) {
+    recentItems = DEFAULT_ITEMS;
+  }
+
+  useEffect(() => {
+    const savedItems = readSavedItems(validPaths);
 
     const baseItems = savedItems.length
       ? savedItems
@@ -59,17 +121,19 @@ export default function BottomNavigation() {
       pathname !== "/" && validPaths.includes(pathname)
         ? [
             pathname,
-            ...baseItems.filter((path) => path !== pathname),
+            ...baseItems.filter(
+              (path) => path !== pathname
+            ),
           ].slice(0, 4)
         : baseItems.slice(0, 4);
-
-    setRecentItems(nextItems);
 
     try {
       localStorage.setItem(
         STORAGE_KEY,
         JSON.stringify(nextItems)
       );
+
+      notifyListeners();
     } catch {
       // يستمر الشريط بالعمل حتى عند تعذر التخزين.
     }
@@ -88,7 +152,11 @@ export default function BottomNavigation() {
 
   function isActive(href: string) {
     if (href === "/") return pathname === "/";
-    return pathname === href || pathname.startsWith(`${href}/`);
+
+    return (
+      pathname === href ||
+      pathname.startsWith(`${href}/`)
+    );
   }
 
   return (

@@ -1,12 +1,12 @@
-import Icon, { type IconName } from "@/components/deliveries/delivery-icon";
-import { UI_CLASSES } from "@/components/deliveries/styles";
+import Icon, { type IconName } from '@/components/deliveries/delivery-icon';
+import { UI_CLASSES } from '@/components/deliveries/styles';
 
-type StatType = "total" | "posted" | "amount";
+type StatType = 'total' | 'posted' | 'amount';
 
 const STAT_STYLES: Record<StatType, { icon: string; number: string }> = {
-  total: { icon: "bg-blue-50 text-blue-600", number: "text-slate-900" },
-  posted: { icon: "bg-emerald-50 text-emerald-600", number: "text-emerald-600" },
-  amount: { icon: "bg-orange-50 text-orange-600", number: "text-orange-600" },
+  total: { icon: 'bg-blue-50 text-blue-600', number: 'text-slate-900' },
+  posted: { icon: 'bg-emerald-50 text-emerald-600', number: 'text-emerald-600' },
+  amount: { icon: 'bg-orange-50 text-orange-600', number: 'text-orange-600' },
 };
 
 export default function DeliveryStatCard({
@@ -19,9 +19,9 @@ export default function DeliveryStatCard({
   type: StatType;
 }) {
   const iconByType: Record<StatType, IconName> = {
-    total: "delivery",
-    posted: "check",
-    amount: "money",
+    total: 'delivery',
+    posted: 'check',
+    amount: 'money',
   };
 
   return (
@@ -43,4 +43,4 @@ export default function DeliveryStatCard({
       </p>
     </div>
   );
-}
+};

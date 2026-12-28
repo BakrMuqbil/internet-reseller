@@ -1,5 +1,5 @@
-import HomeHeader from "@/components/home/home-header";
-import HomeMenuGrid from "@/components/home/home-menu-grid";
+import HomeHeader from '@/components/home/home-header';
+import HomeMenuGrid from '@/components/home/home-menu-grid';
 
 export default function HomePage() {
   return (
@@ -32,4 +32,4 @@ export default function HomePage() {
       </div>
     </main>
   );
-}
+};

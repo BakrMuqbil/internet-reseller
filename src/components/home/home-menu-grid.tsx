@@ -1,7 +1,7 @@
+import Link from 'next/link';
+import HomeIcon from '@/components/home/home-icon';
+import { navigationItems } from '@/components/layout/navigation-items';
 
-import Link from "next/link";
-import HomeIcon from "@/components/home/home-icon";
-import { navigationItems } from "@/components/layout/navigation-items";
 
 export default function HomeMenuGrid() {
   return (
@@ -15,8 +15,8 @@ export default function HomeMenuGrid() {
           href={item.href}
           className={`group relative isolate flex min-h-[154px] flex-col items-center justify-center overflow-hidden rounded-[22px] border border-[#E5EAF2] bg-white px-3 py-5 text-center shadow-[0_3px_12px_rgba(31,52,86,0.045)] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#C5D5F2] hover:shadow-[0_10px_26px_rgba(40,100,216,0.11)] active:scale-[0.97] active:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2864D8] focus-visible:ring-offset-2 ${
             index === navigationItems.length - 1
-              ? "col-span-2 mx-auto w-[calc(50%-0.4375rem)]"
-              : ""
+              ? 'col-span-2 mx-auto w-[calc(50%-0.4375rem)]'
+              : ''
           }`}
         >
           {/* لمسة زخرفية خفيفة */}
@@ -54,4 +54,4 @@ export default function HomeMenuGrid() {
       ))}
     </section>
   );
-}
+};

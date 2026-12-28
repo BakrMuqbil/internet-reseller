@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "lint": "eslint",
+    "lint": "eslint src",
     "test": "node --experimental-strip-types --import ./tests/support/register.mjs --test \"tests/*.test.mjs\"",
     "typecheck": "tsc --noEmit"
   },

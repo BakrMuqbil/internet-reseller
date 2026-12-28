@@ -1,31 +1,31 @@
-"use client";
+'use client';
 
-import { errorText } from "@/lib/utils/errors";
-import PageContainer from "@/components/layout/page-container";
-import Button from "@/components/ui/button";
-import PageHeader from "@/components/common/page-header";
-import ErrorMessage from "@/components/common/error-message";
-import DeliveryForm from "@/components/deliveries/delivery-form";
-import DeliveryHistory from "@/components/deliveries/delivery-history";
-import DeliveryDetailsModal from "@/components/deliveries/delivery-details-modal";
-import Icon from "@/components/deliveries/delivery-icon";
-import DeliveryStatCard from "@/components/deliveries/delivery-stat-card";
-import { formatMoney } from "@/components/deliveries/format";
-import { validateDeliveryForm } from "@/components/deliveries/validation";
-import { createEmptyItem, type CategoryOption, type DeliveryFormItem, type ResellerOption } from "@/components/deliveries/types";
-import { localDate } from "@/lib/utils/date";
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { errorText } from '@/lib/utils/errors';
+import PageContainer from '@/components/layout/page-container';
+import Button from '@/components/ui/button';
+import PageHeader from '@/components/common/page-header';
+import ErrorMessage from '@/components/common/error-message';
+import DeliveryForm from '@/components/deliveries/delivery-form';
+import DeliveryHistory from '@/components/deliveries/delivery-history';
+import DeliveryDetailsModal from '@/components/deliveries/delivery-details-modal';
+import Icon from '@/components/deliveries/delivery-icon';
+import DeliveryStatCard from '@/components/deliveries/delivery-stat-card';
+import { formatMoney } from '@/components/deliveries/format';
+import { validateDeliveryForm } from '@/components/deliveries/validation';
+import { createEmptyItem, type CategoryOption, type DeliveryFormItem, type ResellerOption } from '@/components/deliveries/types';
+import { localDate } from '@/lib/utils/date';
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 
-import { PostCommitError } from "@/lib/database/transaction";
-import { deliveryService } from "@/lib/services/delivery.service";
-import { resellerService } from "@/lib/services/reseller.service";
-import { categoryService } from "@/lib/services/category.service";
+import { PostCommitError } from '@/lib/database/transaction';
+import { deliveryService } from '@/lib/services/delivery.service';
+import { resellerService } from '@/lib/services/reseller.service';
+import { categoryService } from '@/lib/services/category.service';
 
-import type { Delivery } from "@/lib/repositories/delivery.types";
+import type { Delivery } from '@/lib/repositories/delivery.types';
 
 function filterActiveByStatus<T extends { status: string }>(list: T[]): T[] {
-  return list.filter((item) => item.status === "active");
-}
+  return list.filter((item) => item.status === 'active');
+};
 
 export default function DeliveriesPage() {
   const [deliveries, setDeliveries] = useState<Delivery[]>([]);
@@ -39,9 +39,9 @@ export default function DeliveriesPage() {
 
   const [isFormOpen, setIsFormOpen] = useState(false);
 
-  const [resellerId, setResellerId] = useState("");
+  const [resellerId, setResellerId] = useState('');
   const [documentDate, setDocumentDate] = useState(localDate);
-  const [notes, setNotes] = useState("");
+  const [notes, setNotes] = useState('');
   const [items, setItems] = useState<DeliveryFormItem[]>(() => [
     createEmptyItem(),
   ]);
@@ -51,10 +51,10 @@ export default function DeliveriesPage() {
   const [hasMoreDeliveries, setHasMoreDeliveries] = useState(false);
   const historyRequestRef = useRef(0);
   const [saving, setSaving] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
   const submittingRef = useRef(false);
-  const [success, setSuccess] = useState("");
-  const [historySearch, setHistorySearch] = useState("");
+  const [success, setSuccess] = useState('');
+  const [historySearch, setHistorySearch] = useState('');
   const [selectedDelivery, setSelectedDelivery] = useState<Delivery | null>(null);
   const [detailsLoading, setDetailsLoading] = useState(false);
   const [deletingDelivery, setDeletingDelivery] = useState(false);
@@ -68,7 +68,7 @@ export default function DeliveriesPage() {
     const requestId = ++historyRequestRef.current;
     setLoading(true);
     setLoadingMoreDeliveries(false);
-    setError("");
+    setError('');
 
     try {
       const [deliveryData, resellerData, categoryData, summaryData, countData] =
@@ -89,7 +89,7 @@ export default function DeliveriesPage() {
       setCategories(filterActiveByStatus(categoryData));
     } catch (err) {
       if (requestId === historyRequestRef.current) {
-        setError(errorText(err, "تعذر تحميل بيانات الصفحة."));
+        setError(errorText(err, 'تعذر تحميل بيانات الصفحة.'));
       }
     } finally {
       if (requestId === historyRequestRef.current) setLoading(false);
@@ -122,7 +122,7 @@ export default function DeliveriesPage() {
       setHasMoreDeliveries(nextPage.length > 50);
     } catch (err) {
       if (requestId === historyRequestRef.current) {
-        setError(errorText(err, "تعذر تحميل بقية سندات التسليم."));
+        setError(errorText(err, 'تعذر تحميل بقية سندات التسليم.'));
       }
     } finally {
       if (requestId === historyRequestRef.current) setLoadingMoreDeliveries(false);
@@ -130,20 +130,20 @@ export default function DeliveriesPage() {
   };
 
   const openNewDeliveryForm = () => {
-    setError("");
+    setError('');
     setIsFormOpen(true);
     requestAnimationFrame(() => {
-      document.getElementById("new-delivery-form")?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
+      document.getElementById('new-delivery-form')?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
       });
     });
   };
 
   const resetForm = () => {
-    setResellerId("");
+    setResellerId('');
     setDocumentDate(localDate());
-    setNotes("");
+    setNotes('');
     setItems([createEmptyItem()]);
   };
 
@@ -161,7 +161,7 @@ export default function DeliveriesPage() {
 
   const updateItem = (
     rowId: string,
-    field: "category_id" | "quantity",
+    field: 'category_id' | 'quantity',
     value: number,
   ) => {
     setItems((current) =>
@@ -189,8 +189,8 @@ export default function DeliveriesPage() {
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (submittingRef.current) return;
-    setError("");
-    setSuccess("");
+    setError('');
+    setSuccess('');
 
     const validationError = validateDeliveryForm({
       resellerId,
@@ -238,7 +238,7 @@ export default function DeliveriesPage() {
       }
 
       setError(
-        errorText(err, "تعذر إنشاء سند التسليم."),
+        errorText(err, 'تعذر إنشاء سند التسليم.'),
       );
     } finally {
       submittingRef.current = false;
@@ -249,15 +249,15 @@ export default function DeliveriesPage() {
   const openDeliveryDetails = async (deliveryId: number) => {
     if (detailsLoading) return;
     setDetailsLoading(true);
-    setError("");
+    setError('');
     try {
       const result = await deliveryService.getById(deliveryId);
       if (!result) {
-        throw new Error("سند التسليم المطلوب غير موجود.");
+        throw new Error('سند التسليم المطلوب غير موجود.');
       }
       setSelectedDelivery(result);
     } catch (err) {
-      setError(errorText(err, "تعذر تحميل تفاصيل سند التسليم."));
+      setError(errorText(err, 'تعذر تحميل تفاصيل سند التسليم.'));
     } finally {
       setDetailsLoading(false);
     }
@@ -270,10 +270,10 @@ export default function DeliveriesPage() {
       setDeletingDelivery(true);
       await deliveryService.delete(selectedDelivery.id);
       setSelectedDelivery(null);
-      setSuccess("تم حذف سند التسليم وتحديث الحسابات.");
+      setSuccess('تم حذف سند التسليم وتحديث الحسابات.');
       await loadData();
     } catch (err) {
-      setError(errorText(err, "تعذر حذف سند التسليم."));
+      setError(errorText(err, 'تعذر حذف سند التسليم.'));
     } finally {
       setDeletingDelivery(false);
     }
@@ -290,7 +290,7 @@ export default function DeliveriesPage() {
         <PageHeader
           title="التسليمات"
           description="إنشاء سندات تسليم الكروت ومتابعة المديونية"
-          icon={<Icon name="delivery" />}
+          icon={<Icon name='delivery' />}
           action={
             <Button onClick={openNewDeliveryForm}>
             <Icon name="plus" />
@@ -389,4 +389,4 @@ export default function DeliveriesPage() {
       </div>
     </PageContainer>
   );
-}
+};

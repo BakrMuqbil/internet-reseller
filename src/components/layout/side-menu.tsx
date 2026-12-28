@@ -1,6 +1,7 @@
-import Link from "next/link";
-import MenuIcon from "@/components/layout/menu-icon";
-import { navigationItems } from "@/components/layout/navigation-items";
+import Link from 'next/link';
+import MenuIcon from '@/components/layout/menu-icon';
+import { navigationItems } from '@/components/layout/navigation-items';
+
 
 interface SideMenuProps {
   menuOpen: boolean;
@@ -17,7 +18,7 @@ export default function SideMenu({ menuOpen, onClose, isActive }: SideMenuProps)
         data-side-menu
         aria-label="القائمة الرئيسية"
         className={`fixed left-0 top-0 z-[60] flex h-full w-[300px] max-w-[88vw] flex-col overflow-hidden border-r border-slate-200 bg-white shadow-2xl transition-transform duration-300 ease-out ${
-          menuOpen ? "translate-x-0" : "-translate-x-full"
+          menuOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
         aria-hidden={!menuOpen}
         inert={!menuOpen}
@@ -80,8 +81,8 @@ export default function SideMenu({ menuOpen, onClose, isActive }: SideMenuProps)
                 onClick={onClose}
                 className={`group relative flex min-h-[50px] items-center gap-3 rounded-xl px-3.5 text-sm font-semibold transition-all duration-200 ${
                   active
-                    ? "bg-[#EAF1FF] text-[#2864D8]"
-                    : "text-slate-600 hover:bg-slate-50 hover:text-[#2864D8]"
+                    ? 'bg-[#EAF1FF] text-[#2864D8]'
+                    : 'text-slate-600 hover:bg-slate-50 hover:text-[#2864D8]'
                 }`}
               >
                 {active && (
@@ -91,8 +92,8 @@ export default function SideMenu({ menuOpen, onClose, isActive }: SideMenuProps)
                 <span
                   className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition ${
                     active
-                      ? "bg-[#2864D8] text-white shadow-md shadow-blue-600/20"
-                      : "bg-slate-100 text-slate-500 group-hover:bg-blue-50 group-hover:text-blue-600"
+                      ? 'bg-[#2864D8] text-white shadow-md shadow-blue-600/20'
+                      : 'bg-slate-100 text-slate-500 group-hover:bg-blue-50 group-hover:text-blue-600'
                   }`}
                 >
                   <MenuIcon name={item.icon} />
@@ -120,4 +121,4 @@ export default function SideMenu({ menuOpen, onClose, isActive }: SideMenuProps)
       </aside>
     </>
   );
-}
+};

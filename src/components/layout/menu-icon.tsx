@@ -6,17 +6,17 @@ export default function MenuIcon({
   const common = {
     width: 22,
     height: 22,
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: "currentColor",
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
     strokeWidth: 1.8,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-    "aria-hidden": true as const,
+    strokeLinecap: 'round' as const,
+    strokeLinejoin: 'round' as const,
+    'aria-hidden': true as const,
   };
 
   switch (name) {
-    case "dashboard":
+    case 'dashboard':
       return (
         <svg {...common}>
           <rect x="3" y="3" width="8" height="8" rx="1.5" />
@@ -25,7 +25,7 @@ export default function MenuIcon({
           <rect x="3" y="13" width="8" height="8" rx="1.5" />
         </svg>
       );
-    case "store":
+    case 'store':
       return (
         <svg {...common}>
           <path d="M3 10h18l-1.5-6h-15L3 10Z" />
@@ -33,7 +33,7 @@ export default function MenuIcon({
           <path d="M9 20v-6h6v6" />
         </svg>
       );
-    case "categories":
+    case 'categories':
       return (
         <svg {...common}>
           <rect x="3" y="3" width="8" height="8" rx="1.5" />
@@ -42,7 +42,7 @@ export default function MenuIcon({
           <rect x="13" y="13" width="8" height="8" rx="1.5" />
         </svg>
       );
-    case "upload":
+    case 'upload':
       return (
         <svg {...common}>
           <path d="M12 16V4" />
@@ -50,7 +50,7 @@ export default function MenuIcon({
           <path d="M5 14v6h14v-6" />
         </svg>
       );
-    case "download":
+    case 'download':
       return (
         <svg {...common}>
           <path d="M12 4v12" />
@@ -58,7 +58,7 @@ export default function MenuIcon({
           <path d="M5 18v2h14v-2" />
         </svg>
       );
-    case "wallet":
+    case 'wallet':
       return (
         <svg {...common}>
           <rect x="3" y="5" width="18" height="15" rx="2" />
@@ -67,7 +67,7 @@ export default function MenuIcon({
           <path d="M7 5V3h10v2" />
         </svg>
       );
-    case "reports":
+    case 'reports':
       return (
         <svg {...common}>
           <path d="M4 19V5" />
@@ -75,7 +75,7 @@ export default function MenuIcon({
           <path d="m7 15 4-4 3 2 6-7" />
         </svg>
       );
-    case "backup":
+    case 'backup':
       return (
         <svg {...common}>
           <path d="M12 3v12" />
@@ -83,7 +83,7 @@ export default function MenuIcon({
           <path d="M4 17v4h16v-4" />
         </svg>
       );
-    case "settings":
+    case 'settings':
       return (
         <svg {...common}>
           <circle cx="12" cy="12" r="3" />
@@ -93,4 +93,4 @@ export default function MenuIcon({
     default:
       return null;
   }
-}
+};

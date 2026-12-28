@@ -90,7 +90,7 @@ export default function AppShell({
           paddingTop: "env(safe-area-inset-top)",
         }}
       >
-        <div className="relative flex h-[150px] w-full items-center justify-center px-4">
+        <div className="relative flex h-[110px] w-full items-center justify-center px-4">
 
           {/* عنوان الصفحة */}
           <h1 className="relative z-10 translate-y-[30px] text-2xl font-extrabold tracking-wide">
@@ -123,7 +123,7 @@ export default function AppShell({
       </header>
 
       {/* محتوى الصفحة */}
-      <div className="min-h-[calc(100dvh-150px)] w-full min-w-0 pb-[calc(88px+env(safe-area-inset-bottom))]">
+      <div className="min-h-[calc(100dvh-110px)] w-full min-w-0 pb-[calc(88px+env(safe-area-inset-bottom))]">
         {children}
       </div>
 
